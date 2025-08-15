@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Iniciar sesión</h2>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <label>{{ form.email.label }} {{ form.email() }}</label>
+  <label>{{ form.password.label }} {{ form.password() }}</label>
+  {{ form.submit() }}
+</form>
+<p>¿No tienes cuenta? <a href="{{ url_for('auth.register') }}">Registrarse</a></p>
+{% endblock %}

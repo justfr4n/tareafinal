@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Mis Notas</h2>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <label>{{ form.content.label }} {{ form.content(rows=3) }}</label>
+  {{ form.submit() }}
+</form>
+<ul class="notes">
+  {% for n in notes %}
+    <li>{{ n['content'] }} <small>({{ n['created_at'] }})</small></li>
+  {% else %}
+    <li>Aún no tienes notas. ¡Crea la primera!</li>
+  {% endfor %}
+</ul>
+{% endblock %}

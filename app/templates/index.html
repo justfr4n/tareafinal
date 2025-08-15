@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <h2>Bienvenida/o</h2>
+  {% if logged_in %}
+    <p>Estás dentro. Ve a <a href="{{ url_for('notes.notes') }}">tus notas</a>.</p>
+  {% else %}
+    <p>Regístrate o inicia sesión para gestionar tus notas de forma segura.</p>
+  {% endif %}
+</section>
+{% endblock %}

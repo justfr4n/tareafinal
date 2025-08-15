@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notas Seguras</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<header>
+  <h1>Notas Seguras</h1>
+  <nav>
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('notes.notes') }}">Mis Notas</a>
+      <a href="{{ url_for('auth.logout') }}">Salir</a>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">Ingresar</a>
+      <a href="{{ url_for('auth.register') }}">Registrarse</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="flashes">
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <small>Demo SAST/DAST • Flask • CSRF • Sessions</small>
+</footer>
+</body>
+</html>
